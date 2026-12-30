@@ -1,0 +1,576 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Readable typography for the full Markdown document reader */
+.kit-prose h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgb(226 232 240);
+}
+.dark .kit-prose h1 {
+  border-bottom-color: rgb(30 41 59);
+}
+.kit-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
+}
+.kit-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.kit-prose h4 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+.kit-prose p {
+  margin-bottom: 0.85rem;
+  line-height: 1.7;
+  max-width: 74ch;
+}
+.kit-prose ul, .kit-prose ol {
+  margin-bottom: 0.9rem;
+  padding-left: 1.4rem;
+  max-width: 74ch;
+}
+.kit-prose ul {
+  list-style-type: disc;
+}
+.kit-prose ol {
+  list-style-type: decimal;
+}
+.kit-prose li {
+  margin-bottom: 0.35rem;
+  line-height: 1.65;
+}
+.kit-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(226 232 240);
+  background-color: rgb(248 250 252);
+  border-radius: 0.5rem;
+  max-width: 74ch;
+}
+.dark .kit-prose blockquote {
+  border-color: rgb(30 41 59);
+  background-color: rgb(15 23 42);
+}
+.kit-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.kit-prose a {
+  color: rgb(30 64 175);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+.dark .kit-prose a {
+  color: rgb(96 165 250);
+}
+.kit-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: rgb(241 245 249);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+}
+.dark .kit-prose code {
+  background-color: rgb(30 41 59);
+}
+.kit-prose hr {
+  margin: 2rem 0;
+  border-color: rgb(226 232 240);
+}
+.dark .kit-prose hr {
+  border-color: rgb(30 41 59);
+}
+.kit-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+.kit-prose th, .kit-prose td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgb(226 232 240);
+  vertical-align: top;
+}
+.dark .kit-prose th, .dark .kit-prose td {
+  border-bottom-color: rgb(30 41 59);
+}
+.kit-prose th {
+  font-weight: 600;
+  background-color: rgb(248 250 252);
+  white-space: nowrap;
+}
+.dark .kit-prose th {
+  background-color: rgb(15 23 42);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scoped League of Legends Hextech Textbook Theme (Mockup Prototype)         */
+/* Fonts: Cinzel (Beaufort analog) + Source Sans 3 (Spiegel analog)           */
+/* -------------------------------------------------------------------------- */
+.hextech-lesson {
+  --hex-void: #010a13;
+  --hex-bg: #091428;
+  --hex-surface: #0c1b30;
+  --hex-surface-alt: #0a2633;
+  --hex-gold: #c89b3c;
+  --hex-gold-bright: #f0e6d2;
+  --hex-gold-dim: #785a28;
+  --hex-teal: #0ac8b9;
+  --hex-teal-dim: #0397ab;
+  --hex-crimson: #e84057;
+  --hex-text: #d9d2c0;
+  --hex-muted: #a09b8c;
+
+  font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 18% 0%, #10243d 0%, var(--hex-bg) 48%, var(--hex-void) 100%);
+  color: var(--hex-text);
+  border: 1px solid var(--hex-gold-dim);
+  box-shadow:
+    inset 0 0 0 1px rgba(200, 155, 60, 0.14),
+    0 24px 60px -24px rgba(1, 10, 19, 0.78);
+}
+
+.hextech-display {
+  font-family: "Cinzel", Georgia, serif;
+  text-wrap: balance;
+}
+
+.hextech-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hextech-frame {
+  position: relative;
+  border: 1px solid rgba(200, 155, 60, 0.34);
+  background: linear-gradient(180deg, rgba(12, 27, 48, 0.92) 0%, rgba(7, 17, 32, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 230, 210, 0.08),
+    0 12px 30px -18px rgba(0, 0, 0, 0.75);
+}
+
+.hextech-corners::before,
+.hextech-corners::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #c89b3c;
+  pointer-events: none;
+}
+.hextech-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #c89b3c;
+  border-left: 2px solid #c89b3c;
+}
+.hextech-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #c89b3c;
+  border-right: 2px solid #c89b3c;
+}
+
+.hextech-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hextech-divider::before,
+.hextech-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 155, 60, 0.55), transparent);
+}
+
+.hextech-diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid #c89b3c;
+  background: #091428;
+  flex-shrink: 0;
+}
+
+/* Minimap turret silhouettes tinted strictly to LoL Blue vs Red team colors */
+.lol-tower-blue {
+  filter: drop-shadow(0 0 5px rgba(36, 156, 255, 0.85)) brightness(1.1) sepia(1) hue-rotate(178deg) saturate(5.2);
+}
+.lol-tower-red {
+  filter: drop-shadow(0 0 5px rgba(232, 64, 87, 0.85)) brightness(0.96) sepia(1) hue-rotate(308deg) saturate(5.6);
+}
+
+/* Framed Hextech plaques for key concepts to memorize */
+.hextech-keyword {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(200, 155, 60, 0.65);
+  background: linear-gradient(180deg, rgba(14, 34, 58, 0.96) 0%, rgba(6, 17, 31, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 230, 210, 0.14),
+    0 4px 14px -8px rgba(0, 0, 0, 0.85);
+  color: #f0e6d2;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.hextech-keyword:hover,
+.hextech-keyword[data-active="true"] {
+  border-color: #f0e6d2;
+  background: linear-gradient(180deg, rgba(18, 52, 82, 0.98) 0%, rgba(10, 31, 52, 0.98) 100%);
+}
+
+/* Subtle inline highlight for learned terms inside lesson prose */
+.hextech-term {
+  display: inline-block;
+  padding: 0.02rem 0.4rem;
+  margin: 0 0.05rem;
+  border: 1px solid rgba(200, 155, 60, 0.5);
+  background: rgba(16, 36, 61, 0.85);
+  color: #f0e6d2;
+  font-weight: 600;
+  font-size: 0.92em;
+  line-height: 1.45;
+  vertical-align: baseline;
+}
+
+/* Two-band applicability cards: positive primary path vs opposite valid alternative */
+.hextech-band-primary {
+  position: relative;
+  border: 1px solid rgba(43, 155, 255, 0.42);
+  border-left: 4px solid #2b9bff;
+  background: linear-gradient(180deg, rgba(12, 34, 62, 0.86) 0%, rgba(8, 22, 42, 0.94) 100%);
+}
+
+.hextech-band-alt {
+  position: relative;
+  border: 1px solid rgba(230, 162, 60, 0.48);
+  border-left: 4px solid #e6a23c;
+  background: linear-gradient(180deg, rgba(44, 28, 16, 0.8) 0%, rgba(28, 18, 12, 0.92) 100%);
+}
+
+.hextech-alt-label {
+  color: #f4be6a;
+}
+
+.hextech-seal-slot {
+  border: 1px dashed #9d7a32;
+  background: #f8f2e4;
+  color: #6b4e13;
+}
+
+.print-only,
+.print-only-inline {
+  display: none;
+}
+
+/* Printable textbook PDF export — true A4 pagination with live @page metadata */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 11mm 14mm 11mm;
+    @top-center {
+      content: "";
+      border-bottom: 0.5pt solid #d4c49c;
+      padding-bottom: 1.5mm;
+      vertical-align: bottom;
+    }
+    @bottom-center {
+      content: "";
+      border-top: 0.5pt solid #d4c49c;
+      padding-top: 2mm;
+      vertical-align: top;
+    }
+    @bottom-right {
+      content: "Pag. " counter(page) " / " counter(pages);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 7.5pt;
+      color: #4f5766;
+      border-top: 0.5pt solid #d4c49c;
+      padding-top: 2mm;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #141a24 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-header,
+  .app-sidebar,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-inline {
+    display: inline !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .hextech-lesson {
+    background: #ffffff !important;
+    color: #1b212c !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .hextech-lesson .hextech-hero {
+    display: block !important;
+    background: #091428 !important;
+    color: #f0e6d2 !important;
+    border: 1px solid #9d7a32 !important;
+    padding: 10px 18px !important;
+    margin-bottom: 8px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .hextech-lesson .hextech-hero h1 {
+    font-size: 20px !important;
+    line-height: 1.14 !important;
+  }
+
+  .hextech-lesson .hextech-hero p {
+    font-size: 11.5px !important;
+    line-height: 1.36 !important;
+  }
+
+  .hextech-lesson .hextech-body {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .hextech-lesson .hextech-body > * + * {
+    margin-top: 8px !important;
+  }
+
+  .hextech-lesson .print-compact-box {
+    padding: 10px 14px !important;
+  }
+
+  .hextech-lesson .print-tight-glossary {
+    font-size: 11px !important;
+    line-height: 1.32 !important;
+    padding-bottom: 5px !important;
+  }
+
+  .hextech-lesson .print-tight-list {
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+  }
+
+  .hextech-lesson .print-tight-list > li + li {
+    margin-top: 5px !important;
+  }
+
+  .hextech-lesson .print-tight-table th,
+  .hextech-lesson .print-tight-table td {
+    padding: 5px 10px !important;
+    font-size: 10.5px !important;
+  }
+
+  .hextech-lesson h2,
+  .hextech-lesson h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .hextech-lesson .print-ink {
+    color: #181e29 !important;
+  }
+
+  .hextech-lesson .print-muted {
+    color: #464f5e !important;
+  }
+
+  .hextech-lesson .print-gold {
+    color: #7d5b14 !important;
+  }
+
+  .hextech-lesson .print-blue {
+    color: #0d589f !important;
+  }
+
+  .hextech-lesson .print-red {
+    color: #a61d32 !important;
+  }
+
+  .hextech-lesson .hextech-divider::before,
+  .hextech-lesson .hextech-divider::after {
+    background: linear-gradient(90deg, transparent, rgba(125, 91, 20, 0.65), transparent) !important;
+  }
+
+  .hextech-lesson .hextech-diamond {
+    border-color: #7d5b14 !important;
+    background: #fcfaf4 !important;
+  }
+
+  .hextech-lesson .hextech-frame {
+    background: #fcfaf4 !important;
+    border: 1px solid #b39248 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .hextech-lesson .hextech-band-primary {
+    background: #f3f7fc !important;
+    border: 1px solid #7ea6d1 !important;
+    border-left: 3.5px solid #0d589f !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .hextech-lesson .hextech-band-alt {
+    background: #fdf5eb !important;
+    border: 1px solid #d49b63 !important;
+    border-left: 3.5px solid #9a4a16 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .hextech-lesson .hextech-alt-label {
+    color: #8f4110 !important;
+  }
+
+  .hextech-lesson .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .hextech-lesson .hextech-page-break {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0 !important;
+    padding-top: 2px !important;
+  }
+
+  .hextech-lesson .hextech-map-stage {
+    border: 1px solid #785a28 !important;
+    overflow: hidden !important;
+    clip-path: inset(0);
+    -webkit-clip-path: inset(0);
+  }
+
+  .hextech-lesson .hextech-map-img {
+    filter: blur(0.4px) brightness(0.94) !important;
+  }
+
+  .hextech-lesson .hextech-keyword,
+  .hextech-lesson .hextech-term {
+    background: #f5eedb !important;
+    color: #181e29 !important;
+    border-color: #9d7a32 !important;
+    box-shadow: none !important;
+  }
+
+  .hextech-lesson thead {
+    display: table-header-group;
+  }
+
+  .hextech-lesson tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .hextech-lesson thead tr {
+    background: #f2ead3 !important;
+    color: #181e29 !important;
+  }
+
+  .hextech-lesson thead th {
+    color: #181e29 !important;
+  }
+
+  .hextech-lesson tbody td {
+    border-color: #dfd3b5 !important;
+  }
+
+  .hextech-lesson .print-item-chip {
+    background: #f5eedb !important;
+    border-color: #b39248 !important;
+  }
+
+  .hextech-lesson .print-table-wrap {
+    overflow: visible !important;
+  }
+}

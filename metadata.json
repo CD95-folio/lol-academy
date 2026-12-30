@@ -1,0 +1,8 @@
+{
+  "name": "LoL Academy — Kit Master",
+  "description": "Workspace interattivo per il progetto corso e manuale League of Legends 0 to Challenger basato integralmente su KIT_MASTER_LEAGUE_OF_LEGENDS_0_TO_CHALLENGER.md.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
