@@ -170,9 +170,9 @@ export function MatrixCoverageView({ project }: MatrixCoverageViewProps) {
             onClick={() =>
               downloadFile('MASTER_CURRICULUM.csv', project.masterCurriculumCsv, 'text/csv;charset=utf-8')
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             MASTER_CURRICULUM.csv
           </button>
           <button
@@ -180,9 +180,9 @@ export function MatrixCoverageView({ project }: MatrixCoverageViewProps) {
             onClick={() =>
               downloadFile('LESSON_SOURCE_MATRIX.csv', project.lessonMatrixCsv, 'text/csv;charset=utf-8')
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             LESSON_SOURCE_MATRIX.csv
           </button>
         </div>
@@ -194,7 +194,7 @@ export function MatrixCoverageView({ project }: MatrixCoverageViewProps) {
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Fonti primarie (Dossier)
           </div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+          <div className="mt-1 text-2xl font-semibold tabular-nums text-[#0AC8B9]">
             {totals.primaria}{' '}
             <span className="text-sm font-normal text-slate-500 dark:text-slate-400">
               / {canonicalRows.length - totals.fuoriPerimetro}
@@ -256,7 +256,7 @@ export function MatrixCoverageView({ project }: MatrixCoverageViewProps) {
             <button
               type="button"
               onClick={() => setTrackFilter('Tutti')}
-              className="text-xs font-medium text-blue-800 dark:text-blue-400 hover:underline cursor-pointer"
+              className="text-xs font-medium text-[#C8AA6E] hover:text-[#F0E6D2] hover:underline cursor-pointer"
             >
               Mostra tutti i percorsi
             </button>
@@ -314,18 +314,18 @@ export function MatrixCoverageView({ project }: MatrixCoverageViewProps) {
                     {t.lacuna}
                   </td>
                   <td className="py-2.5 px-4 hidden sm:table-cell">
-                    <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
+                    <div className="h-1.5 w-full rounded-xs bg-[#112238] overflow-hidden flex">
                       {pPct > 0 && (
-                        <div className="h-full bg-emerald-600 dark:bg-emerald-500" style={{ width: `${pPct}%` }} />
+                        <div className="h-full bg-gradient-to-r from-[#0397AB] to-[#0AC8B9]" style={{ width: `${pPct}%` }} />
                       )}
                       {oPct > 0 && (
-                        <div className="h-full bg-slate-400 dark:bg-slate-500" style={{ width: `${oPct}%` }} />
+                        <div className="h-full bg-[#4F6178]" style={{ width: `${oPct}%` }} />
                       )}
                       {sPct > 0 && (
-                        <div className="h-full bg-sky-500 dark:bg-sky-400" style={{ width: `${sPct}%` }} />
+                        <div className="h-full bg-[#3A82F6]" style={{ width: `${sPct}%` }} />
                       )}
                       {iPct > 0 && (
-                        <div className="h-full bg-amber-500 dark:bg-amber-400" style={{ width: `${iPct}%` }} />
+                        <div className="h-full bg-[#C89B3C]" style={{ width: `${iPct}%` }} />
                       )}
                     </div>
                   </td>
@@ -345,7 +345,7 @@ export function MatrixCoverageView({ project }: MatrixCoverageViewProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca ID, titolo, modulo, fonte o concetto..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-[#040D19] border border-[#785A28]/50 rounded-xs text-[#F0E6D2] placeholder:text-[#7E93AD] focus:outline-none focus:border-[#C8AA6E]"
           />
         </div>
         <div className="flex flex-wrap gap-2 items-center">

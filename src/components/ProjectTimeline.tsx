@@ -1,4 +1,5 @@
 import { Check, Circle, ArrowRight, Clock } from 'lucide-react';
+import { getLessonProgressSummary } from '../data/lessons';
 
 interface TimelineMilestone {
   phase: string;
@@ -10,7 +11,11 @@ interface TimelineMilestone {
   nextTarget?: { label: string; section: 'live-sources' | 'dossier' | 'matrix' | 'questions' | 'manifest' };
 }
 
-const MILESTONES: TimelineMilestone[] = [
+function buildMilestones(): TimelineMilestone[] {
+  const summary = getLessonProgressSummary();
+  const remaining = Math.max(0, summary.totalPlanned - summary.totalWritten);
+
+  return [
   {
     phase: 'Fase 0',
     title: 'Mandato e regole del progetto',
@@ -51,14 +56,14 @@ const MILESTONES: TimelineMilestone[] = [
   },
   {
     phase: 'Fase 3',
-    title: 'Scrittura manuale in Italiano (A0 → E0)',
-    dateOrProgress: 'Prossimo passo · 1 / 394 scritta',
+    title: 'Scrittura manuale integrale (A0 → E0)',
+    dateOrProgress: `Pronta al riavvio · ${summary.totalWritten} / ${summary.totalCanonicalPlanned} Kit (${summary.totalPlanned} con EXT)`,
     status: 'current',
-    statusLabel: 'Da avviare ora',
+    statusLabel: 'Pronta da A0.01',
     facts: [
-      '393 lezioni residue da scrivere in ordine A0 → E0 (per moduli completi al Via)',
-      'Gate §13 e §10.5/§11.8–11.10: timer 26.1, PDF live, azioni reali, applicabilità a 2 fasce e livello',
-      '1 video YouTube gratuito per lezione (o fonte scritta primaria se manca il video) + fonti cliccabili',
+      `Reset editoriale attivo: 0 / ${summary.totalCanonicalPlanned} nodi Kit + 0 / ${summary.totalExtensionsPlanned} EXT (${remaining} lezioni da scrivere a partire da A0.01; PILOT-A6 resta fuori conteggio)`,
+      'Ritmo vincolante §14: 1 lezione per volta se intensa (max 3 se leggere), 22 sezioni Parte V complete senza tetti di pagine + LESSONS_DELTA_MAP.md',
+      'Prerequisiti e Lezioni collegate con codice [ID] e link cliccabili + risorsa gratuita puntuale e fonti cliccabili',
     ],
     nextTarget: { label: 'Apri matrice moduli', section: 'matrix' },
   },
@@ -70,7 +75,7 @@ const MILESTONES: TimelineMilestone[] = [
     statusLabel: 'In attesa',
     facts: [
       'Brainstorming nome, logo e diciture finali + traduzione inglese dei moduli approvati',
-      'PWA modulare predisposta in PWA_ARCHITECTURE_GUIDE.md (v0.7), zero codice ancora',
+      'PWA modulare predisposta in PWA_ARCHITECTURE_GUIDE.md (v0.8) e motore stampa A4 centralizzato promosso',
       'Deploy gratuito su Cloudflare Pages Free + repository privata (banda illimitata, 0 €)',
     ],
     nextTarget: { label: 'Leggi guida PWA', section: 'manifest' },
@@ -87,13 +92,16 @@ const MILESTONES: TimelineMilestone[] = [
     ],
   },
 ];
+}
 
 interface ProjectTimelineProps {
   onGoTo: (section: 'live-sources' | 'dossier' | 'matrix' | 'questions' | 'manifest') => void;
 }
 
 export function ProjectTimeline({ onGoTo }: ProjectTimelineProps) {
-  const doneCount = MILESTONES.filter((m) => m.status === 'done').length;
+  const milestones = buildMilestones();
+  const lessonSummary = getLessonProgressSummary();
+  const doneCount = milestones.filter((m) => m.status === 'done').length;
 
   return (
     <section
@@ -110,34 +118,34 @@ export function ProjectTimeline({ onGoTo }: ProjectTimelineProps) {
           </p>
         </div>
         <div className="flex items-center gap-3 shrink-0 text-xs tabular-nums">
-          <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#0AC8B9]">
+            <span className="w-2 h-2 rotate-45 bg-[#0AC8B9]" aria-hidden="true" />
             {doneCount} fasi chiuse
           </span>
-          <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
+          <span className="text-[#785A28]" aria-hidden="true">
             |
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-amber-700 dark:text-amber-400">
-            <span className="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true" />
-            1 / 394 lezioni scritte
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#C8AA6E]">
+            <span className="w-2 h-2 rotate-45 bg-[#C8AA6E]" aria-hidden="true" />
+            {lessonSummary.totalWritten} / {lessonSummary.totalPlanned} lezioni scritte
           </span>
         </div>
       </div>
 
       {/* Compact horizontal phase progress bar (overview at a glance) */}
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2" aria-hidden="true">
-        {MILESTONES.map((m) => (
+        {milestones.map((m) => (
           <div key={`bar-${m.phase}`} className="space-y-1">
             <div
-              className={`h-2 rounded-full ${
+              className={`h-1.5 rounded-xs ${
                 m.status === 'done'
-                  ? 'bg-emerald-500'
+                  ? 'bg-gradient-to-r from-[#0397AB] to-[#0AC8B9]'
                   : m.status === 'current'
-                    ? 'bg-amber-500'
-                    : 'bg-slate-200 dark:bg-slate-800'
+                    ? 'bg-gradient-to-r from-[#9B7427] to-[#D1B372]'
+                    : 'bg-[#17283D]'
               }`}
             />
-            <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400 truncate">
+            <div className="text-[11px] font-medium text-[#A09B8C] truncate">
               {m.phase}
             </div>
           </div>
@@ -146,7 +154,7 @@ export function ProjectTimeline({ onGoTo }: ProjectTimelineProps) {
 
       {/* Detailed connected milestone list (clean 1-col mobile, 2-col desktop) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        {MILESTONES.map((m) => {
+        {milestones.map((m) => {
           const isDone = m.status === 'done';
           const isCurrent = m.status === 'current';
           return (
@@ -163,52 +171,54 @@ export function ProjectTimeline({ onGoTo }: ProjectTimelineProps) {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <span
-                    className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                    className={`mt-0.5 w-6 h-6 rounded-xs rotate-45 flex items-center justify-center shrink-0 border ${
                       isDone
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-[#0A323C] border-[#0AC8B9] text-[#0AC8B9]'
                         : isCurrent
-                          ? 'bg-amber-500 text-slate-950'
-                          : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                          ? 'bg-[#2C200C] border-[#C8AA6E] text-[#F0E6D2]'
+                          : 'bg-[#0A1829] border-[#3F4D60] text-[#7D8BA0]'
                     }`}
                     aria-hidden="true"
                   >
-                    {isDone ? (
-                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                    ) : isCurrent ? (
-                      <Clock className="w-3.5 h-3.5 stroke-[2.2]" />
-                    ) : (
-                      <Circle className="w-2.5 h-2.5" />
-                    )}
+                    <span className="-rotate-45">
+                      {isDone ? (
+                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                      ) : isCurrent ? (
+                        <Clock className="w-3.5 h-3.5 stroke-[2.2]" />
+                      ) : (
+                        <Circle className="w-2.5 h-2.5" />
+                      )}
+                    </span>
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#C8AA6E]">
                         {m.phase}
                       </span>
-                      <span className="text-[11px] text-slate-400 dark:text-slate-500">·</span>
-                      <span className="text-[11px] text-slate-600 dark:text-slate-400 tabular-nums">
+                      <span className="text-[11px] text-[#785A28]">·</span>
+                      <span className="text-[11px] text-[#A09B8C] tabular-nums">
                         {m.dateOrProgress}
                       </span>
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug mt-0.5">
+                    <h3 className="text-sm font-semibold text-[#F0E6D2] leading-snug mt-0.5">
                       {m.title}
                     </h3>
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${
+                  className={`shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap ${
                     isDone
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      ? 'text-[#0AC8B9]'
                       : isCurrent
-                        ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                        ? 'text-[#F0C97A]'
+                        : 'text-[#8F9CB0]'
                   }`}
                 >
                   {m.statusLabel}
                 </span>
               </div>
 
-              <ul className="space-y-1 pl-8 text-xs leading-relaxed text-slate-700 dark:text-slate-300 list-disc">
+              <ul className="space-y-1 pl-8 text-xs leading-relaxed text-[#D8D0BE] list-disc">
                 {m.facts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}
@@ -219,7 +229,7 @@ export function ProjectTimeline({ onGoTo }: ProjectTimelineProps) {
                   <button
                     type="button"
                     onClick={() => onGoTo(m.nextTarget!.section)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-800 dark:text-blue-400 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#C8AA6E] hover:text-[#F0E6D2] hover:underline cursor-pointer"
                   >
                     {m.nextTarget.label}
                     <ArrowRight className="w-3 h-3" />

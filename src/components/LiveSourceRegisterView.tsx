@@ -26,12 +26,12 @@ function bucketColor(bucket: ReturnType<typeof classifySourceBucket>): string {
   switch (bucket) {
     case 'Verificata':
     case 'Indice verificato':
-      return 'text-emerald-700 dark:text-emerald-400';
+      return 'text-[#0AC8B9]';
     case 'Parziale':
     case 'Login / Paywall':
-      return 'text-amber-700 dark:text-amber-400';
+      return 'text-[#F0C97A]';
     case 'Inaccessibile':
-      return 'text-rose-700 dark:text-rose-400';
+      return 'text-[#E84057]';
   }
 }
 
@@ -69,9 +69,9 @@ export function LiveSourceRegisterView({ project }: LiveSourceRegisterViewProps)
         <button
           type="button"
           onClick={() => downloadFile('SOURCE_REGISTER.csv', project.sourceRegisterCsv, 'text/csv;charset=utf-8')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap shrink-0 cursor-pointer"
+          className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap shrink-0"
         >
-          <Download className="w-4 h-4" />
+          <Download className="w-4 h-4 text-[#C8AA6E]" />
           Scarica SOURCE_REGISTER.csv
         </button>
       </div>
@@ -137,8 +137,8 @@ export function LiveSourceRegisterView({ project }: LiveSourceRegisterViewProps)
                     onClick={() => setActive(s)}
                     className={`cursor-pointer transition-colors ${
                       selected
-                        ? 'bg-blue-50/70 dark:bg-blue-950/40'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                        ? 'bg-[#0A323C]/55'
+                        : 'hover:bg-[#0D2138]/65'
                     }`}
                   >
                     <td className="py-2.5 px-3.5 font-mono text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap align-top">
@@ -155,7 +155,7 @@ export function LiveSourceRegisterView({ project }: LiveSourceRegisterViewProps)
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`Apri ${s.Source_Title}`}
-                          className="text-slate-400 hover:text-blue-700 dark:hover:text-blue-400 shrink-0 mt-0.5"
+                          className="text-[#8F9CB0] hover:text-[#C8AA6E] shrink-0 mt-0.5"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -199,7 +199,7 @@ export function LiveSourceRegisterView({ project }: LiveSourceRegisterViewProps)
                 href={active.URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-blue-800 dark:text-blue-400 hover:underline break-all"
+                className="inline-flex items-center gap-1 text-xs text-[#C8AA6E] hover:text-[#F0E6D2] hover:underline break-all"
               >
                 {active.URL}
                 <ExternalLink className="w-3 h-3 shrink-0" />

@@ -11,6 +11,7 @@ import lessonMatrixCsv from '../../LESSON_SOURCE_MATRIX.csv?raw';
 import primaryDossierMd from '../../PRIMARY_RESEARCH_DOSSIER.md?raw';
 import pilotLessonMd from '../../LESSONS/A06_03_08_WAVE_MANAGEMENT_PRIMA_4_WAVE.md?raw';
 import correzioneKitMd from '../../CORREZIONE KIT ORIGINALE.md?raw';
+import lessonsDeltaMapMd from '../../LESSONS_DELTA_MAP.md?raw';
 import pwaGuideMd from '../../PWA_ARCHITECTURE_GUIDE.md?raw';
 
 export interface LiveSourceRow {
@@ -174,6 +175,7 @@ export interface ProjectData {
   primaryDossierMd: string;
   pilotLessonMd: string;
   correzioneKitMd: string;
+  lessonsDeltaMapMd: string;
   pwaGuideMd: string;
   sources: LiveSourceRow[];
   catalog: CatalogRow[];
@@ -200,6 +202,7 @@ export function getProjectData(): ProjectData {
     primaryDossierMd,
     pilotLessonMd,
     correzioneKitMd,
+    lessonsDeltaMapMd,
     pwaGuideMd,
     sources: parseCsvObjects<LiveSourceRow>(sourceRegisterCsv),
     catalog: parseCsvObjects<CatalogRow>(catalogCsv),

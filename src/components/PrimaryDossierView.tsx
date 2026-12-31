@@ -98,9 +98,9 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
                 'text/markdown;charset=utf-8'
               )
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             Dossier (.md)
           </button>
           <button
@@ -112,7 +112,7 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
                 'text/markdown;charset=utf-8'
               )
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-primary px-3.5 py-2 text-xs whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             Lezione pilota (.md)
@@ -121,14 +121,14 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
       </div>
 
       {/* Clean horizontal tabs */}
-      <div className="no-print flex flex-wrap items-center gap-6 border-b border-slate-200 dark:border-slate-800">
+      <div className="no-print flex flex-wrap items-center gap-6 border-b border-[#785A28]/40">
         <button
           type="button"
           onClick={() => setTab('mockup')}
           className={`pb-3 text-sm font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             tab === 'mockup'
-              ? 'border-[#C89B3C] text-slate-900 dark:text-[#F0E6D2]'
-              : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'border-[#C8AA6E] text-[#F0E6D2]'
+              : 'border-transparent text-[#A09B8C] hover:text-[#F0E6D2]'
           }`}
         >
           Mockup lezione (Stile LoL)
@@ -138,8 +138,8 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
           onClick={() => setTab('pilot')}
           className={`pb-3 text-sm font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             tab === 'pilot'
-              ? 'border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-400'
-              : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'border-[#C8AA6E] text-[#F0E6D2]'
+              : 'border-transparent text-[#A09B8C] hover:text-[#F0E6D2]'
           }`}
         >
           Lezione pilota (Testo Parte V)
@@ -149,8 +149,8 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
           onClick={() => setTab('assets')}
           className={`pb-3 text-sm font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             tab === 'assets'
-              ? 'border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-400'
-              : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'border-[#C8AA6E] text-[#F0E6D2]'
+              : 'border-transparent text-[#A09B8C] hover:text-[#F0E6D2]'
           }`}
         >
           Asset ufficiali LoL (§14)
@@ -160,8 +160,8 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
           onClick={() => setTab('dossier')}
           className={`pb-3 text-sm font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             tab === 'dossier'
-              ? 'border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-400'
-              : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'border-[#C8AA6E] text-[#F0E6D2]'
+              : 'border-transparent text-[#A09B8C] hover:text-[#F0E6D2]'
           }`}
         >
           Dossier multi-fonte (44 pilastri)

@@ -1,7 +1,9 @@
+import { isValidElement, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Download } from 'lucide-react';
+import { AlertTriangle, Download } from 'lucide-react';
 import { classifySourceBucket, type ProjectData } from '../data/projectData';
+import { getLessonProgressSummary } from '../data/lessons';
 import { downloadFile } from '../utils/exports';
 import { ProjectTimeline } from './ProjectTimeline';
 
@@ -17,6 +19,15 @@ interface ProjectStateViewProps {
       | 'questions'
       | 'master'
   ) => void;
+}
+
+function extractNodeText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(extractNodeText).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return extractNodeText(node.props.children);
+  }
+  return '';
 }
 
 export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
@@ -45,30 +56,48 @@ export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
   ).length;
   const openQuestionsClosed = project.openQuestions.length - openQuestionsRemaining;
 
+  const lessonSummary = getLessonProgressSummary();
+
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="flex flex-col gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Stato operativo del progetto
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            <strong>Fase attuale: Fase 2 completata (Alpha v1.0) — pronta per la Fase 3.</strong>{' '}
-            Non usiamo fonti esterne a pagamento o con login. La redazione completa del manuale
-            (Fase 3: <code>1 / 394</code> pilota scritta) e la creazione della PWA (Fase 4) seguono
-            l&apos;ordine concordato; il blueprint PWA v0.6 è solo documentale in{' '}
+          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+            <strong>Fase attuale: Reset editoriale Fase 3 applicato — Pronti a ripartire da <code>A0.01</code>.</strong>{' '}
+            Le precedenti 35 bozze sintetiche sono state scartate; avanzamento corrente{' '}
+            <code>{lessonSummary.totalWritten} / {lessonSummary.totalCanonicalPlanned}</code> nodi Kit
+            (<code>{lessonSummary.totalWritten} / {lessonSummary.totalPlanned}</code> incl. 15 <code>EXT</code>;{' '}
+            <code>PILOT-A6</code> resta solo un prototipo tecnico fuori conteggio). La creazione della
+            PWA (Fase 4) resta ferma al blueprint v0.8 in{' '}
             <code className="font-mono text-xs">PWA_ARCHITECTURE_GUIDE.md</code>.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href="/CORREZIONE_V0_TO_ALPHA.zip"
             download="CORREZIONE_V0_TO_ALPHA.zip"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-[#F0E6D2] bg-[#0A323C] hover:bg-[#0E4350] border border-[#C89B3C]/70 rounded-md whitespace-nowrap"
+            className="hextech-btn-primary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4 text-[#C89B3C]" />
+            <Download className="w-4 h-4" />
             Pacchetto v0 → Alpha (.zip)
           </a>
+          <button
+            type="button"
+            onClick={() =>
+              downloadFile(
+                'LESSONS_DELTA_MAP.md',
+                project.lessonsDeltaMapMd,
+                'text/markdown;charset=utf-8'
+              )
+            }
+            className="hextech-btn-teal px-3.5 py-2 text-xs whitespace-nowrap"
+          >
+            <Download className="w-4 h-4" />
+            LESSONS_DELTA_MAP.md
+          </button>
           <button
             type="button"
             onClick={() =>
@@ -78,17 +107,17 @@ export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
                 'text/markdown;charset=utf-8'
               )
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             CORREZIONE KIT (.md)
           </button>
           <button
             type="button"
             onClick={() => downloadFile('PROJECT_STATE.md', project.stateMd, 'text/markdown;charset=utf-8')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             PROJECT_STATE.md
           </button>
           <button
@@ -96,17 +125,17 @@ export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
             onClick={() =>
               downloadFile('PWA_ARCHITECTURE_GUIDE.md', project.pwaGuideMd, 'text/markdown;charset=utf-8')
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             Guida PWA (.md)
           </button>
           <button
             type="button"
             onClick={() => downloadFile('CHANGELOG.md', project.changelogMd, 'text/markdown;charset=utf-8')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             CHANGELOG.md
           </button>
         </div>
@@ -235,14 +264,14 @@ export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
           <button
             type="button"
             onClick={() => onGoTo('dossier')}
-            className="px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
             Leggi lezione pilota (22 sez.)
           </button>
           <button
             type="button"
             onClick={() => onGoTo('matrix')}
-            className="px-3.5 py-2 text-xs font-medium text-white bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+            className="hextech-btn-primary px-3.5 py-2 text-xs whitespace-nowrap"
           >
             Apri matrice e copertura
           </button>
@@ -254,7 +283,30 @@ export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{project.stateMd}</ReactMarkdown>
         </article>
         <article className="xl:col-span-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-6 kit-prose text-sm text-slate-800 dark:text-slate-200 min-w-0">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{project.changelogMd}</ReactMarkdown>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              blockquote: ({ children }) => {
+                const raw = extractNodeText(children);
+                if (raw.includes('RETROMARCIA E BONIFICA WORKSPACE')) {
+                  return (
+                    <blockquote className="!border-l-4 !border-[#FF4D6D] !bg-[#3B0A16]/90 !text-[#FFE8EE] !not-italic rounded-r-md px-4 py-3 my-4 shadow-[0_0_0_1px_rgba(255,77,109,0.45)] space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs bg-[#FF4D6D] text-[#010A13] font-mono text-[10px] font-bold uppercase tracking-[0.08em]">
+                        <AlertTriangle className="w-3 h-3" />
+                        Segnalazione storica · Prima retromarcia e bonifica
+                      </div>
+                      <div className="text-xs leading-relaxed text-[#FFE8EE] [&>p]:m-0 [&>p>strong]:text-[#FFD166]">
+                        {children}
+                      </div>
+                    </blockquote>
+                  );
+                }
+                return <blockquote>{children}</blockquote>;
+              },
+            }}
+          >
+            {project.changelogMd}
+          </ReactMarkdown>
         </article>
       </div>
     </div>

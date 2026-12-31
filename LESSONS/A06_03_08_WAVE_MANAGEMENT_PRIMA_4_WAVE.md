@@ -21,7 +21,9 @@ Le prime wave decidono chi comanda la corsia senza bisogno di fare giocate risch
 | **A cosa serve** | Prendere per primi il Liv. 2, fare recall senza perdere XP e rientrare con un oggetto in più e la wave già verso la tua torre. |
 | **Quando puoi usarla** | Quando nei primi livelli sei forte quanto (o più di) chi hai davanti, tocchi i minion senza perdere metà vita e conosci il lato del jungler nemico. |
 
-*Oppure — **Piano alternativo** (strategia opposta, non sbagliata, per gestire comunque al meglio la partita):*
+**OPPURE**
+
+**Piano alternativo:**
 
 | Voce | Dettaglio |
 |---|---|
@@ -30,7 +32,7 @@ Le prime wave decidono chi comanda la corsia senza bisogno di fare giocate risch
 
 ---
 
-## 2 · I 4 passi concreti (Top Lane — mappa originale)
+## 2 · I 4 passi concreti (Top Lane)
 
 1. **Wave 1–2 · Fai crescere la tua wave (spawn `0:30` / `1:00`):** fai solo last-hit tenendo 2–3 minion tuoi in più. Sul **1° minion della 2ª wave** arrivi al Liv. 2 prima del nemico e controlli lo spazio. *Attenzione:* avanzando verso il fiume sei esposto ai gank.
 2. **Wave 3 · Spingi tutto sotto torre (cannon spawn `1:30`):** quando arriva il cannone, pulisci in fretta i minion nemici così la tua grossa ondata entra **tutta** nel cerchio di tiro della torre avversaria. *Attenzione:* se si ferma fuori dal cerchio, regali un freeze al nemico.
@@ -129,4 +131,4 @@ Apri 3 tue partite recenti e ferma il replay sull'arrivo della **3ª wave (col c
 - [Mobalytics — Wave Management](https://mobalytics.gg/blog/wave-management/)
 
 **Correzioni applicate:** spawn 1ª wave aggiornato a `0:30` (Patch 26.1, non più `1:05`) · Liv. 3 Bot Lane confermato tra 3ª e 4ª wave · 5 piastre da `120g` su T1/T2/T3 senza scadenza `14:00`, Baron `20:00`, *Crystalline Overgrowth*.  
-**Diritti:** mappa, ritratti, oggetti e icone appartengono a Riot Games (policy *Legal Jibber Jabber*); testo originale e impaginazione didattica riservati all'autore.
+**Diritti:** testo originale e impaginazione didattica riservati all'autore.

@@ -1,58 +1,71 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Download } from 'lucide-react';
 import type { ProjectData } from '../data/projectData';
 import { downloadFile } from '../utils/exports';
 
+export type ManifestTabId = 'correzione' | 'delta' | 'pwa' | 'manifest' | 'method';
+
 interface ManifestViewProps {
   project: ProjectData;
+  initialTab?: ManifestTabId;
 }
 
-export function ManifestView({ project }: ManifestViewProps) {
-  const [tab, setTab] = useState<'correzione' | 'pwa' | 'manifest' | 'method'>('correzione');
+export function ManifestView({ project, initialTab }: ManifestViewProps) {
+  const [tab, setTab] = useState<ManifestTabId>(initialTab ?? 'correzione');
+
+  useEffect(() => {
+    if (initialTab) setTab(initialTab);
+  }, [initialTab]);
+
   const currentContent =
     tab === 'correzione'
       ? project.correzioneKitMd
-      : tab === 'pwa'
-        ? project.pwaGuideMd
-        : tab === 'manifest'
-          ? project.manifestMd
-          : project.censusMethodMd;
+      : tab === 'delta'
+        ? project.lessonsDeltaMapMd
+        : tab === 'pwa'
+          ? project.pwaGuideMd
+          : tab === 'manifest'
+            ? project.manifestMd
+            : project.censusMethodMd;
+
   const currentFile =
     tab === 'correzione'
       ? 'CORREZIONE KIT ORIGINALE.md'
-      : tab === 'pwa'
-        ? 'PWA_ARCHITECTURE_GUIDE.md'
-        : tab === 'manifest'
-          ? 'PROJECT_MANIFEST.md'
-          : 'CENSUS_METHOD.md';
+      : tab === 'delta'
+        ? 'LESSONS_DELTA_MAP.md'
+        : tab === 'pwa'
+          ? 'PWA_ARCHITECTURE_GUIDE.md'
+          : tab === 'manifest'
+            ? 'PROJECT_MANIFEST.md'
+            : 'CENSUS_METHOD.md';
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Correzione Kit, Manifest e metodo
+            Protocolli, Mappa Delta, Manifest e metodo
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Note verificate sulle fonti, accessibilità HTTP reale, asset ufficiali Riot (§14),
-            errori da evitare e criteri di censimento del Kit Master originale.
+            Protocolli editoriali (§10–§14), registro unico progressivo delle lezioni
+            (<code className="text-xs font-mono">LESSONS_DELTA_MAP.md</code>), fonti e criteri del Kit Master.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <a
             href="/CORREZIONE_V0_TO_ALPHA.zip"
             download="CORREZIONE_V0_TO_ALPHA.zip"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-[#F0E6D2] bg-[#0A323C] hover:bg-[#0E4350] border border-[#C89B3C]/70 rounded-md whitespace-nowrap"
+            className="hextech-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
           >
-            <Download className="w-4 h-4 text-[#C89B3C]" />
+            <Download className="w-4 h-4 text-[#C8AA6E]" />
             Pacchetto v0 → Alpha (.zip)
           </a>
           <button
             type="button"
             onClick={() => downloadFile(currentFile, currentContent, 'text/markdown;charset=utf-8')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white bg-blue-800 hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-md whitespace-nowrap cursor-pointer"
+            className="hextech-btn-primary px-3.5 py-2 text-xs whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             Scarica {currentFile}
@@ -71,6 +84,17 @@ export function ManifestView({ project }: ManifestViewProps) {
           }`}
         >
           CORREZIONE KIT ORIGINALE.md
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('delta')}
+          className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+            tab === 'delta'
+              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          LESSONS_DELTA_MAP.md
         </button>
         <button
           type="button"
