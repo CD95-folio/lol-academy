@@ -1,7 +1,8 @@
 import { MODULE_A0 } from './moduleA0';
+import { MODULE_A1 } from './moduleA1';
 import type { LessonModuleGroup, StructuredLesson } from './types';
 
-export const WRITTEN_LESSON_MODULES: LessonModuleGroup[] = [MODULE_A0];
+export const WRITTEN_LESSON_MODULES: LessonModuleGroup[] = [MODULE_A0, MODULE_A1];
 
 export const ALL_WRITTEN_LESSONS: StructuredLesson[] = WRITTEN_LESSON_MODULES.flatMap(
   (group) => group.lessons

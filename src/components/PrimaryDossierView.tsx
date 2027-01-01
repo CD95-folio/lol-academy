@@ -5,6 +5,7 @@ import { Download } from 'lucide-react';
 import type { ProjectData } from '../data/projectData';
 import { downloadFile } from '../utils/exports';
 import { PilotLessonMockup } from './PilotLessonMockup';
+import { SR_MAP_META, SR_MAP_URL } from '../constants/mapAssets';
 
 interface PrimaryDossierViewProps {
   project: ProjectData;
@@ -16,63 +17,63 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
   const officialIcons = [
     {
       label: 'Dragon (minimappa)',
-      url: 'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/dragon.png',
-      origin: 'CommunityDragon',
+      url: '/assets/lol/dragon.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Baron Nashor',
-      url: 'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/baron.png',
-      origin: 'CommunityDragon',
+      url: '/assets/lol/baron.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Voidgrubs',
-      url: 'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/grub.png',
-      origin: 'CommunityDragon',
+      url: '/assets/lol/grub.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Torre (minimappa)',
-      url: 'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/icon_ui_tower_minimap.png',
-      origin: 'CommunityDragon',
+      url: '/assets/lol/icon_ui_tower_minimap.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Inibitore',
-      url: 'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/icon_ui_inhibitor_minimap_v2.png',
-      origin: 'CommunityDragon',
+      url: '/assets/lol/icon_ui_inhibitor_minimap_v2.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Nexus',
-      url: 'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/icon_ui_nexus_minimap_v2.png',
-      origin: 'CommunityDragon',
+      url: '/assets/lol/icon_ui_nexus_minimap_v2.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Flash',
-      url: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerFlash.png',
-      origin: 'Data Dragon',
+      url: '/assets/lol/SummonerFlash.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Teleport',
-      url: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerTeleport.png',
-      origin: 'Data Dragon',
+      url: '/assets/lol/SummonerTeleport.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Smite',
-      url: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerSmite.png',
-      origin: 'Data Dragon',
+      url: '/assets/lol/SummonerSmite.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Stealth Ward',
-      url: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3340.png',
-      origin: 'Data Dragon',
+      url: '/assets/lol/3340.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Control Ward',
-      url: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2055.png',
-      origin: 'Data Dragon',
+      url: '/assets/lol/2055.png',
+      origin: 'Locale (/assets/lol)',
     },
     {
       label: 'Oracle Lens',
-      url: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png',
-      origin: 'Data Dragon',
+      url: '/assets/lol/3364.png',
+      origin: 'Locale (/assets/lol)',
     },
   ];
 
@@ -175,22 +176,23 @@ export function PrimaryDossierView({ project }: PrimaryDossierViewProps) {
           <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-6 space-y-4">
             <div className="space-y-1">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                Mappa ufficiale Summoner&apos;s Rift — Riot Data Dragon
+                Mappa tattica 2D ortogonale proprietaria ({SR_MAP_META.season}) &amp; Icone LoL
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Asset ufficiale verificato (HTTP 200) per il rispetto di §14 del Kit Master. Gli
-                asset appartengono a Riot Games e restano soggetti alle Riot General Policies.
+                Mappa illustrata proprietaria in vista piana {SR_MAP_META.projection} calibrata su{' '}
+                <code className="font-mono">src/data/mapCoordinates.ts</code>. Le icone minimappa/spell
+                restano soggette alle Riot General Policies.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               <figure className="md:col-span-5 space-y-2">
                 <img
-                  src="https://ddragon.leagueoflegends.com/cdn/16.24.1/img/map/map11.png"
-                  alt="Mappa ufficiale della Landa degli Evocatori da Riot Data Dragon"
+                  src={SR_MAP_URL}
+                  alt="Mappa tattica 2D ortogonale proprietaria Season 2026"
                   className="w-full aspect-square rounded-md border border-slate-200 dark:border-slate-700 object-cover bg-slate-950"
                 />
                 <figcaption className="text-xs text-slate-500 dark:text-slate-400">
-                  <code className="font-mono">map11.png</code> · Fonte: Riot Data Dragon (`16.24.1`)
+                  <code className="font-mono">map11.png</code> · {SR_MAP_META.ownership} ({SR_MAP_META.projection})
                 </figcaption>
               </figure>
               <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">

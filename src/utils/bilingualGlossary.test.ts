@@ -26,3 +26,12 @@ test('tokenizeWithGlossary matches multi-word LoL concepts and aliases', () => {
   const terms = segs.filter((s) => s.kind === 'term').map((s) => s.entry.id);
   assert.deepEqual(terms, ['priority', 'slow-push', 'crash', 'cross-map', 'voidgrubs']);
 });
+
+test('tokenizeWithGlossary recognizes A1.02 map geometry, jungle plant, and invade terms', () => {
+  const segs = tokenizeWithGlossary(
+    "Controlla il Tri-bush, usa il Blast Cone o Scryer's Bloom ed evita un Late invade nel choke point."
+  );
+  const terms = segs.filter((s) => s.kind === 'term').map((s) => s.entry.id);
+  assert.deepEqual(terms, ['tri-bush', 'blast-cone', 'scryers-bloom', 'late-invade', 'choke-point']);
+});
+

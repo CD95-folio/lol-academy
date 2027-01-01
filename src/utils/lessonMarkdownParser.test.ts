@@ -185,3 +185,17 @@ test('extractCrossLinksFromText handles markdown links and inline backtick lesso
   assert.equal(links[1].id, 'EXT-02');
   assert.equal(links[1].level, 'Intermedio');
 });
+
+test('parseLessonMarkdown preserves visualSlots declared inside ### subsections', () => {
+  const md = `# Titolo\n\n## 3 · Collegamenti\n\n### C · Piante e percorsi\n- **Blast Cone:** salta i muri.\n\n**Figura [FIG-A1-02B]: Collegamenti chiave** Descrizione di test.\n`;
+  const parsed = parseLessonMarkdown(md, {
+    id: 'A1.02',
+    moduleId: 'A1',
+    moduleTitle: 'Regole, mappa, obiettivi e risorse',
+    shortTitle: 'Corsie e collegamenti',
+    canonicalPath: '?lesson=A1.02',
+    markdownFilename: 'A1_02_CORSIE_GIUNGLA_FIUME_E_COLLEGAMENTI.md',
+  });
+  assert.equal(parsed.sections[0].subsections?.[0].visualSlots?.length, 1);
+  assert.equal(parsed.sections[0].subsections?.[0].visualSlots?.[0].assetId, 'FIG-A1-02B');
+});

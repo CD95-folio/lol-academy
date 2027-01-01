@@ -6,6 +6,7 @@ import {
   type PrintableBlock,
   PrintableLesson,
 } from './PrintableLesson';
+import { SR_MAP_URL } from '../constants/mapAssets';
 
 interface DotMinion {
   x: number;
@@ -72,30 +73,28 @@ const LESSON_META: LessonPrintMeta & {
   canonicalPath: '?lesson=PILOT-A6',
 };
 
-const DDRAGON_VER = '16.24.1';
-const MAP_URL = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/map/map11.png`;
-const HERO_SPLASH_URL = 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg';
-const DARIUS_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/champion/Darius.png`;
-const GAREN_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/champion/Garen.png`;
-const LEESIN_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/champion/LeeSin.png`;
-const TOWER_ICON =
-  'https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/icon_ui_tower_minimap.png';
-const WARD_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/item/3340.png`;
-const CONTROL_WARD_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/item/2055.png`;
-const DORAN_BLADE_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/item/1055.png`;
-const PICKAXE_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/item/1037.png`;
-const BOOTS_ICON = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/item/1001.png`;
+const MAP_URL = SR_MAP_URL;
+const HERO_SPLASH_URL = '/assets/lol/Darius_0.jpg';
+const DARIUS_ICON = '/assets/lol/Darius.png';
+const GAREN_ICON = '/assets/lol/Garen.png';
+const LEESIN_ICON = '/assets/lol/LeeSin.png';
+const TOWER_ICON = '/assets/lol/icon_ui_tower_minimap.png';
+const WARD_ICON = '/assets/lol/3340.png';
+const CONTROL_WARD_ICON = '/assets/lol/2055.png';
+const DORAN_BLADE_ICON = '/assets/lol/1055.png';
+const PICKAXE_ICON = '/assets/lol/1037.png';
+const BOOTS_ICON = '/assets/lol/1001.png';
 
-// Exact pixel-verified unrotated, unmirrored crops on map11.png (512x512):
+// Exact pixel-verified unrotated, unmirrored crops calibrated on 0-100% orthographic grid:
 // - Red-side Top T1 (horizontal top edge): x=22..192 (170px), y=10..95 (85px) -> 2:1
 // - Blue-side Top T1 (vertical left edge): x=10..190 (180px), y=88..178 (90px) -> 2:1
-// NEVER mirror, rotate, or warp the official map.
+// NEVER mirror, rotate, or warp the base map.
 const STRIP_STYLE = {
   width: '301.18%',
   height: 'auto',
   left: '-12.94%',
   top: '-11.76%',
-  filter: 'blur(0.45px) brightness(0.92)',
+  filter: 'brightness(0.92)',
 } as const;
 
 const BLUE_TOP_FREEZE_STYLE = {
@@ -103,7 +102,7 @@ const BLUE_TOP_FREEZE_STYLE = {
   height: 'auto',
   left: '-5.56%',
   top: '-97.78%',
-  filter: 'blur(0.45px) brightness(0.92)',
+  filter: 'brightness(0.92)',
 } as const;
 
 // Patch 26.1 verified spawn: 1st wave at 0:30, then every 30s (1:00, 1:30, 2:00).

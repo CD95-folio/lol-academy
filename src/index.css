@@ -556,6 +556,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
 
+.print-doc .print-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
 .print-doc .print-grid-12 {
   display: grid !important;
   grid-template-columns: repeat(12, minmax(0, 1fr)) !important;

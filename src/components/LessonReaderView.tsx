@@ -43,6 +43,7 @@ import {
   type LessonPrintMeta,
   type PrintableBlock,
 } from './PrintableLesson';
+import { LessonVisualSlot } from './LessonVisualSlot';
 import { GlossaryPopoverProvider, GlossaryText } from './GlossaryText';
 
 function DataTableView({ table }: { table: LessonTableBlock }) {
@@ -356,87 +357,85 @@ function buildLessonBlocks(
 
   // Dynamic core sections (supports multi-paragraph, multiple subsections, visual asset slots)
   for (const sec of lesson.sections) {
+    const renderSection = (isPrint: boolean) => (
+      <section className="hextech-card hextech-surface rounded-xs p-4 sm:p-5 print-card-pad space-y-3 print-stack-sm">
+        <h2 className="hextech-display text-base sm:text-lg print-h2 font-semibold text-[#C89B3C] print-gold tracking-[0.04em] border-b border-[#C89B3C]/25 pb-1.5">
+          {sec.number} · {sec.title}
+        </h2>
+
+        {sec.intro && (
+          <p className="text-[13.5px] print-p leading-[1.58] text-[#D9D2C0] print-ink">
+            <GlossaryText text={sec.intro} />
+          </p>
+        )}
+
+        {sec.paragraphs?.map((p, idx) => (
+          <p key={idx} className="text-[13.5px] print-p leading-[1.58] text-[#D9D2C0] print-ink">
+            <GlossaryText text={p} />
+          </p>
+        ))}
+
+        {sec.visualSlots?.map((slot) => (
+          <LessonVisualSlot key={slot.assetId} slot={slot} isPrint={isPrint} />
+        ))}
+
+        {sec.table && <DataTableView table={sec.table} />}
+
+        {sec.subHeading && (
+          <h3 className="text-[13px] hextech-mono uppercase tracking-[0.08em] text-[#5CC0FF] print-blue font-semibold pt-1">
+            {sec.subHeading}
+          </h3>
+        )}
+
+        {sec.numbered && <LeadListView items={sec.numbered} ordered />}
+        {sec.bullets && <LeadListView items={sec.bullets} />}
+
+        {sec.callout && (
+          <div className="border-l-2 border-[#C89B3C] bg-[#0A2533]/75 print-callout-light px-3 py-2 rounded-xs text-[12.5px] print-p-small text-[#D9D2C0] print-ink">
+            <strong className="text-[#F0E6D2] print-ink">
+              <GlossaryText text={sec.callout.title} />:
+            </strong>{' '}
+            <GlossaryText text={sec.callout.text} />
+          </div>
+        )}
+
+        {sec.subsections?.map((sub, sIdx) => (
+          <div key={sIdx} className="pt-2 border-t border-[#C89B3C]/15 space-y-2 print-stack-xs">
+            <h3 className="text-[13px] hextech-mono uppercase tracking-[0.08em] text-[#5CC0FF] print-blue font-semibold">
+              {sub.heading}
+            </h3>
+            {sub.paragraphs?.map((p, pIdx) => (
+              <p key={pIdx} className="text-[13.5px] print-p leading-[1.58] text-[#D9D2C0] print-ink">
+                <GlossaryText text={p} />
+              </p>
+            ))}
+            {sub.table && <DataTableView table={sub.table} />}
+            {sub.numbered && <LeadListView items={sub.numbered} ordered />}
+            {sub.bullets && <LeadListView items={sub.bullets} />}
+            {sub.visualSlots?.map((slot) => (
+              <LessonVisualSlot key={slot.assetId} slot={slot} isPrint={isPrint} />
+            ))}
+            {sub.callout && (
+              <div className="border-l-2 border-[#C89B3C] bg-[#0A2533]/75 print-callout-light px-3 py-2 rounded-xs text-[12.5px] print-p-small text-[#D9D2C0] print-ink">
+                <strong className="text-[#F0E6D2] print-ink">
+                  <GlossaryText text={sub.callout.title} />:
+                </strong>{' '}
+                <GlossaryText text={sub.callout.text} />
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+    );
+
+    const hasPrintVisuals =
+      (sec.visualSlots && sec.visualSlots.length > 0) ||
+      Boolean(sec.subsections?.some((sub) => sub.visualSlots && sub.visualSlots.length > 0));
+
     blocks.push({
       id: `section-${sec.number}`,
-      node: (
-        <section className="hextech-card hextech-surface rounded-xs p-4 sm:p-5 print-card-pad space-y-3 print-stack-sm">
-          <h2 className="hextech-display text-base sm:text-lg print-h2 font-semibold text-[#C89B3C] print-gold tracking-[0.04em] border-b border-[#C89B3C]/25 pb-1.5">
-            {sec.number} · {sec.title}
-          </h2>
-
-          {sec.intro && (
-            <p className="text-[13.5px] print-p leading-[1.58] text-[#D9D2C0] print-ink">
-              <GlossaryText text={sec.intro} />
-            </p>
-          )}
-
-          {sec.paragraphs?.map((p, idx) => (
-            <p key={idx} className="text-[13.5px] print-p leading-[1.58] text-[#D9D2C0] print-ink">
-              <GlossaryText text={p} />
-            </p>
-          ))}
-
-          {sec.visualSlots?.map((slot) => (
-            <div
-              key={slot.assetId}
-              className="border border-[#C89B3C]/35 bg-[#050C18]/75 print-callout-light rounded-xs p-3 space-y-1"
-            >
-              <div className="flex items-center justify-between gap-2 text-[10.5px] hextech-mono uppercase tracking-[0.08em] text-[#C89B3C] print-gold font-semibold">
-                <span>Schema tattico · {slot.assetId}</span>
-                <span>Layer asset §10.7</span>
-              </div>
-              <div className="text-[13px] font-semibold text-[#F0E6D2] print-ink">{slot.title}</div>
-              {slot.caption && (
-                <p className="text-[12px] print-p-small text-[#B8C4D4] print-muted">{slot.caption}</p>
-              )}
-            </div>
-          ))}
-
-          {sec.table && <DataTableView table={sec.table} />}
-
-          {sec.subHeading && (
-            <h3 className="text-[13px] hextech-mono uppercase tracking-[0.08em] text-[#5CC0FF] print-blue font-semibold pt-1">
-              {sec.subHeading}
-            </h3>
-          )}
-
-          {sec.numbered && <LeadListView items={sec.numbered} ordered />}
-          {sec.bullets && <LeadListView items={sec.bullets} />}
-
-          {sec.callout && (
-            <div className="border-l-2 border-[#C89B3C] bg-[#0A2533]/75 print-callout-light px-3 py-2 rounded-xs text-[12.5px] print-p-small text-[#D9D2C0] print-ink">
-              <strong className="text-[#F0E6D2] print-ink">
-                <GlossaryText text={sec.callout.title} />:
-              </strong>{' '}
-              <GlossaryText text={sec.callout.text} />
-            </div>
-          )}
-
-          {sec.subsections?.map((sub, sIdx) => (
-            <div key={sIdx} className="pt-2 border-t border-[#C89B3C]/15 space-y-2 print-stack-xs">
-              <h3 className="text-[13px] hextech-mono uppercase tracking-[0.08em] text-[#5CC0FF] print-blue font-semibold">
-                {sub.heading}
-              </h3>
-              {sub.paragraphs?.map((p, pIdx) => (
-                <p key={pIdx} className="text-[13.5px] print-p leading-[1.58] text-[#D9D2C0] print-ink">
-                  <GlossaryText text={p} />
-                </p>
-              ))}
-              {sub.table && <DataTableView table={sub.table} />}
-              {sub.numbered && <LeadListView items={sub.numbered} ordered />}
-              {sub.bullets && <LeadListView items={sub.bullets} />}
-              {sub.callout && (
-                <div className="border-l-2 border-[#C89B3C] bg-[#0A2533]/75 print-callout-light px-3 py-2 rounded-xs text-[12.5px] print-p-small text-[#D9D2C0] print-ink">
-                  <strong className="text-[#F0E6D2] print-ink">
-                    <GlossaryText text={sub.callout.title} />:
-                  </strong>{' '}
-                  <GlossaryText text={sub.callout.text} />
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-      ),
+      node: renderSection(false),
+      printNode: hasPrintVisuals ? renderSection(true) : undefined,
     });
   }
 

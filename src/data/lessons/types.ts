@@ -20,6 +20,7 @@ export interface LessonSubSection {
   bullets?: LessonLeadItem[];
   numbered?: LessonLeadItem[];
   callout?: { title: string; text: string };
+  visualSlots?: LessonVisualSlot[];
 }
 
 export interface LessonVisualSlot {

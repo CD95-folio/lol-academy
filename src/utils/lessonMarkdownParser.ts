@@ -432,6 +432,7 @@ export function parseLessonMarkdown(raw: string, meta: LessonFileMeta): Structur
           bullets: p.bullets.length > 0 ? p.bullets : undefined,
           numbered: p.numbered.length > 0 ? p.numbered : undefined,
           callout: p.callout,
+          visualSlots: p.visualSlots.length > 0 ? p.visualSlots : undefined,
         };
       });
 
