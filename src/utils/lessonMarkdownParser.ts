@@ -345,7 +345,7 @@ export function parseLessonMarkdown(raw: string, meta: LessonFileMeta): Structur
       continue;
     }
 
-    if (/esercizi[o]?\s+(?:veloce|successiv)/i.test(s.heading)) {
+    if (/^esercizi[o]?\b/i.test(s.heading)) {
       const dMatch = s.heading.match(/\(([^)]+)\)/);
       exercise = {
         durationLabel: dMatch?.[1] ?? 'Pratica',

@@ -158,6 +158,20 @@ Scrivi ruolo principale, due campioni e il prossimo modulo.
   assert.equal(parsed.whatIfWrong.nextSteps.length, 2);
   assert.equal(parsed.openQuestions?.length, 1);
   assert.equal(parsed.sources.length, 2);
+
+  const practicalParsed = parseLessonMarkdown(
+    sampleMd.replace('## Esercizio veloce (5 minuti)', '## Esercizio pratico (10 minuti)'),
+    {
+      id: 'A0.01',
+      moduleId: 'A0',
+      moduleTitle: 'Orientamento, metodo e lessico iniziale',
+      shortTitle: 'Percorso 0 to Challenger',
+      canonicalPath: '?lesson=A0.01',
+      markdownFilename: 'A0_01_PERCORSO_0_TO_CHALLENGER.md',
+    }
+  );
+  assert.equal(practicalParsed.exercise.durationLabel, '10 minuti');
+  assert.match(practicalParsed.exercise.text, /Scrivi ruolo principale/);
 });
 
 test('extractCrossLinksFromText handles markdown links and inline backtick lesson codes', () => {

@@ -66,13 +66,20 @@ export function ProjectStateView({ project, onGoTo }: ProjectStateViewProps) {
             Stato operativo del progetto
           </h1>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-            <strong>Fase attuale: Reset editoriale Fase 3 applicato — Pronti a ripartire da <code>A0.01</code>.</strong>{' '}
-            Le precedenti 35 bozze sintetiche sono state scartate; avanzamento corrente{' '}
+            <strong>
+              Fase attuale:{' '}
+              {lessonSummary.totalWritten > 0
+                ? `Fase 3 in corso post-reset editoriale (${lessonSummary.completedModules} ${
+                    lessonSummary.completedModules === 1 ? 'modulo completo' : 'moduli completi'
+                  } · ${lessonSummary.totalWritten} lezioni scritte).`
+                : 'Reset editoriale Fase 3 applicato — Pronti a ripartire da A0.01.'}
+            </strong>{' '}
+            Avanzamento corrente{' '}
             <code>{lessonSummary.totalWritten} / {lessonSummary.totalCanonicalPlanned}</code> nodi Kit
             (<code>{lessonSummary.totalWritten} / {lessonSummary.totalPlanned}</code> incl. 15 <code>EXT</code>;{' '}
-            <code>PILOT-A6</code> resta solo un prototipo tecnico fuori conteggio). La creazione della
-            PWA (Fase 4) resta ferma al blueprint v0.8 in{' '}
-            <code className="font-mono text-xs">PWA_ARCHITECTURE_GUIDE.md</code>.
+            <code>PILOT-A6</code> resta solo un prototipo tecnico fuori conteggio e il titolo{' '}
+            <em>«0 to Challenger»</em> è provvisorio). La creazione della PWA (Fase 4) resta ferma al
+            blueprint v0.8 in <code className="font-mono text-xs">PWA_ARCHITECTURE_GUIDE.md</code>.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

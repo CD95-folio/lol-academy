@@ -856,6 +856,12 @@
   margin-top: var(--print-block-gap, 3.5mm);
 }
 
+.print-doc .print-glossary-term {
+  border-bottom: none !important;
+  cursor: default !important;
+  color: inherit !important;
+}
+
 /* Printable textbook PDF export — explicit A4 sheets (zero wrapper tables, zero flex ancestors) */
 @media print {
   @page {
@@ -987,5 +993,12 @@
     pointer-events: none !important;
     user-select: none !important;
     overflow: hidden !important;
+  }
+
+  .print-glossary-term {
+    border-bottom: none !important;
+    text-decoration: none !important;
+    cursor: default !important;
+    color: inherit !important;
   }
 }

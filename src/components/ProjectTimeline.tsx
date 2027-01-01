@@ -57,11 +57,11 @@ function buildMilestones(): TimelineMilestone[] {
   {
     phase: 'Fase 3',
     title: 'Scrittura manuale integrale (A0 → E0)',
-    dateOrProgress: `Pronta al riavvio · ${summary.totalWritten} / ${summary.totalCanonicalPlanned} Kit (${summary.totalPlanned} con EXT)`,
+    dateOrProgress: `${summary.totalWritten > 0 ? 'In corso' : 'Pronta al riavvio'} · ${summary.totalWritten} / ${summary.totalCanonicalPlanned} Kit (${summary.totalPlanned} con EXT)`,
     status: 'current',
-    statusLabel: 'Pronta da A0.01',
+    statusLabel: summary.totalWritten > 0 ? 'In corso' : 'Pronta da A0.01',
     facts: [
-      `Reset editoriale attivo: 0 / ${summary.totalCanonicalPlanned} nodi Kit + 0 / ${summary.totalExtensionsPlanned} EXT (${remaining} lezioni da scrivere a partire da A0.01; PILOT-A6 resta fuori conteggio)`,
+      `Avanzamento post-reset: ${summary.totalWritten} / ${summary.totalCanonicalPlanned} nodi Kit (${summary.totalWritten} / ${summary.totalPlanned} con 15 EXT · restano ${remaining} unità; PILOT-A6 resta fuori conteggio)`,
       'Ritmo vincolante §14: 1 lezione per volta se intensa (max 3 se leggere), 22 sezioni Parte V complete senza tetti di pagine + LESSONS_DELTA_MAP.md',
       'Prerequisiti e Lezioni collegate con codice [ID] e link cliccabili + risorsa gratuita puntuale e fonti cliccabili',
     ],

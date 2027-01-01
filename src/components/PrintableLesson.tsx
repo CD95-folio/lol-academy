@@ -410,7 +410,13 @@ export function PrintableLesson({
         }
       >
         {screenBlocks.map((block) => (
-          <div key={`web-${block.id}`} className={block.screenClassName}>
+          <div
+            key={`web-${block.id}`}
+            data-screen-block={block.id}
+            className={
+              block.screenClassName ? `${block.screenClassName} scroll-mt-4` : 'scroll-mt-4'
+            }
+          >
             {block.node}
           </div>
         ))}
